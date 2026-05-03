@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FRASGO STUDIO</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --accent: #e8431a;
+    --accent-dim: rgba(232,67,26,0.18);
+    --text: #f0eeea;
+    --muted: rgba(240,238,234,0.5);
+    --border: rgba(240,238,234,0.1);
+    --card-bg: rgba(255,255,255,0.06);
+    --nav-bg: rgba(12,18,38,0.88);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: #0c1226;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  .bg-gradient {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 0% 0%, #0c1a3a 0%, transparent 60%),
+      radial-gradient(ellipse 70% 70% at 100% 100%, #5a1a0a 0%, #2d0d04 40%, transparent 70%),
+      radial-gradient(ellipse 50% 50% at 50% 80%, #3a0e08 0%, transparent 60%),
+      linear-gradient(160deg, #0c1a3a 0%, #15203a 30%, #1e1520 55%, #2a1008 80%, #1a0805 100%);
+    pointer-events: none;
+  }
+
+  .bg-gradient::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2.5rem;
+    background: var(--nav-bg);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    text-decoration: none;
+  }
+
+  .logo-icon { flex-shrink: 0; }
+
+  .nav-logo-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.35rem;
+    letter-spacing: 0.12em;
+    color: var(--text);
+  }
+
+ 
+
+  .nav-home:hover {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    padding: 8rem 2rem 5rem;
+  }
+
+  .hero-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.8rem;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 16vw, 13rem);
+    line-height: 0.88;
+    letter-spacing: 0.03em;
+    color: var(--text);
+    opacity: 0;
+    animation: fadeUp 0.9s 0.4s forwards;
+  }
+
+  .hero-title .accent { color: var(--accent); }
+
+  .hero-divider {
+    width: 48px;
+    height: 2px;
+    background: var(--accent);
+    margin: 2rem auto;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.55s forwards;
+  }
+
+  .hero-sub {
+    font-size: 0.88rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    opacity: 0;
+    animation: fadeUp 0.9s 0.65s forwards;
+  }
+
+  .hero-cta {
+    margin-top: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.85s forwards;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--accent);
+    padding: 0.9rem 2.6rem;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 32px rgba(232,67,26,0.35);
+    opacity: 0.9;
+  }
+
+
+  
+
+ 
+
+  #beats {
+    padding: 6rem 3rem 5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 3rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    letter-spacing: 0.06em;
+    color: var(--text);
+  }
+
+  .section-count {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .beats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .beat-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s, background 0.3s;
+    cursor: pointer;
+    position: relative;
+    backdrop-filter: blur(4px);
+  }
+
+  .beat-card:hover {
+    border-color: rgba(232,67,26,0.45);
+    transform: translateY(-4px);
+    background: rgba(255,255,255,0.09);
+  }
+
+  .beat-cover {
+    width: 100%;
+    aspect-ratio: 1;
+    background: rgba(0,0,0,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .beat-cover-inner {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .wave-bar {
+    width: 3px;
+    border-radius: 2px;
+    background: var(--accent);
+    opacity: 0.35;
+    animation: waveIdle 1.8s ease-in-out infinite;
+  }
+
+  .beat-card:hover .wave-bar { opacity: 0.9; }
+
+  .wave-bar:nth-child(1)  { height: 18px; animation-delay: 0s; }
+  .wave-bar:nth-child(2)  { height: 32px; animation-delay: 0.1s; }
+  .wave-bar:nth-child(3)  { height: 52px; animation-delay: 0.2s; }
+  .wave-bar:nth-child(4)  { height: 68px; animation-delay: 0.3s; }
+  .wave-bar:nth-child(5)  { height: 82px; animation-delay: 0.4s; }
+  .wave-bar:nth-child(6)  { height: 68px; animation-delay: 0.5s; }
+  .wave-bar:nth-child(7)  { height: 52px; animation-delay: 0.6s; }
+  .wave-bar:nth-child(8)  { height: 32px; animation-delay: 0.7s; }
+  .wave-bar:nth-child(9)  { height: 18px; animation-delay: 0.8s; }
+
+  .beat-play-btn {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0);
+    transition: background 0.3s;
+  }
+
+  .beat-card:hover .beat-play-btn { background: rgba(0,0,0,0.45); }
+
+  .play-circle {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: scale(0.75);
+    transition: opacity 0.3s, transform 0.3s;
+    background: rgba(232,67,26,0.12);
+  }
+
+  .beat-card:hover .play-circle {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .play-triangle {
+    width: 0; height: 0;
+    border-top: 9px solid transparent;
+    border-bottom: 9px solid transparent;
+    border-left: 17px solid var(--accent);
+    margin-left: 5px;
+  }
+
+  .beat-info {
+    padding: 1rem 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--border);
+  }
+
+  .beat-name {
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--text);
+  }
+
+  .beat-meta {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-top: 3px;
+    text-transform: uppercase;
+  }
+
+  .beat-tag {
+    font-size: 0.63rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid rgba(232,67,26,0.45);
+    padding: 3px 9px;
+    border-radius: 2px;
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .footer-logo-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+  }
+
+  .footer-copy {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    opacity: 0.4;
+    text-transform: uppercase;
+  }
+
+  .player-bar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    z-index: 200;
+    background: rgba(12,18,38,0.97);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(232,67,26,0.3);
+    padding: 0.85rem 3rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    transform: translateY(100%);
+    transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+  }
+
+  .player-bar.active { transform: translateY(0); }
+  .player-info { flex: 1; }
+
+  .player-name {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .player-status {
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-top: 2px;
+  }
+
+  .player-controls { display: flex; align-items: center; gap: 1rem; }
+
+  .player-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s;
+  }
+
+  .player-btn:hover { color: var(--accent); }
+
+  .player-btn.play-main {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    border: 1.5px solid var(--accent);
+    color: var(--accent);
+  }
+
+  .player-btn.close-player {
+    color: var(--muted);
+    font-size: 1.1rem;
+    margin-left: 0.5rem;
+  }
+
+  audio { display: none; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes waveIdle {
+    0%, 100% { transform: scaleY(1); }
+    50%       { transform: scaleY(0.45); }
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.25; }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 0.9rem 1.4rem; }
+    #beats { padding: 4rem 1.4rem; }
+    footer { padding: 1.4rem; flex-direction: column; gap: 0.8rem; text-align: center; }
+    .player-bar { padding: 0.8rem 1.4rem; gap: 1rem; }
+    .beats-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-gradient"></div>
+
+<nav>
+  <a href="#hero" class="nav-logo">
+    <svg class="logo-icon" width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17 4.5C10.1 4.5 4.5 10.1 4.5 17s5.6 12.5 12.5 12.5" stroke="#e8431a" stroke-width="2" stroke-linecap="round"/>
+      <path d="M17 8.5C12.3 8.5 8.5 12.3 8.5 17s3.8 8.5 8.5 8.5" stroke="#e8431a" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M17 12.5C14.5 12.5 12.5 14.5 12.5 17s2 4.5 4.5 4.5" stroke="#e8431a" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="17" cy="17" r="2" fill="#e8431a"/>
+    </svg>
+    <span class="nav-logo-text">FRASGO STUDIO</span>
+  </a>
+
+</nav>
+
+<section id="hero">
+  <p class="hero-tag">Produzione Musicale Professionale</p>
+  <h1 class="hero-title">FRASGO<br><span class="accent">STUDIO</span></h1>
+  <div class="hero-divider"></div>
+  <p class="hero-sub">Beat. Recording. Mix. Master.</p>
+  <div class="hero-cta">
+    <a href="#beats" class="btn-primary">Ascolta i Beat</a>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<section id="beats">
+  <div class="section-header">
+    <div>
+      <p class="section-label">Preview</p>
+      <h2 class="section-title">I MIEI BEAT</h2>
+    </div>
+    <span class="section-count" id="beat-count">0 Beat</span>
+  </div>
+
+  <div class="beats-grid" id="beats-grid">
+
+    <div class="beat-card" onclick="playBeat(this,'Beat 01','BEAT_URL_1')">
+      <div class="beat-cover">
+        <div class="beat-cover-inner">
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+        </div>
+        <div class="beat-play-btn"><div class="play-circle"><div class="play-triangle"></div></div></div>
+      </div>
+      <div class="beat-info">
+        <div><div class="beat-name">Beat 01</div><div class="beat-meta">— BPM</div></div>
+        <span class="beat-tag">Trap</span>
+      </div>
+    </div>
+
+    <div class="beat-card" onclick="playBeat(this,'Beat 02','BEAT_URL_2')">
+      <div class="beat-cover">
+        <div class="beat-cover-inner">
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+        </div>
+        <div class="beat-play-btn"><div class="play-circle"><div class="play-triangle"></div></div></div>
+      </div>
+      <div class="beat-info">
+        <div><div class="beat-name">Beat 02</div><div class="beat-meta">— BPM</div></div>
+        <span class="beat-tag">Pop</span>
+      </div>
+    </div>
+
+    <div class="beat-card" onclick="playBeat(this,'Beat 03','BEAT_URL_3')">
+      <div class="beat-cover">
+        <div class="beat-cover-inner">
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+        </div>
+        <div class="beat-play-btn"><div class="play-circle"><div class="play-triangle"></div></div></div>
+      </div>
+      <div class="beat-info">
+        <div><div class="beat-name">Beat 03</div><div class="beat-meta">— BPM</div></div>
+        <span class="beat-tag">Drill</span>
+      </div>
+    </div>
+
+    <div class="beat-card" onclick="playBeat(this,'Beat 04','BEAT_URL_4')">
+      <div class="beat-cover">
+        <div class="beat-cover-inner">
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+        </div>
+        <div class="beat-play-btn"><div class="play-circle"><div class="play-triangle"></div></div></div>
+      </div>
+      <div class="beat-info">
+        <div><div class="beat-name">Beat 04</div><div class="beat-meta">— BPM</div></div>
+        <span class="beat-tag">R&amp;B</span>
+      </div>
+    </div>
+
+    <div class="beat-card" onclick="playBeat(this,'Beat 05','BEAT_URL_5')">
+      <div class="beat-cover">
+        <div class="beat-cover-inner">
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+        </div>
+        <div class="beat-play-btn"><div class="play-circle"><div class="play-triangle"></div></div></div>
+      </div>
+      <div class="beat-info">
+        <div><div class="beat-name">Beat 05</div><div class="beat-meta">— BPM</div></div>
+        <span class="beat-tag">Trap</span>
+      </div>
+    </div>
+
+    <div class="beat-card" onclick="playBeat(this,'Beat 06','BEAT_URL_6')">
+      <div class="beat-cover">
+        <div class="beat-cover-inner">
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+          <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+        </div>
+        <div class="beat-play-btn"><div class="play-circle"><div class="play-triangle"></div></div></div>
+      </div>
+      <div class="beat-info">
+        <div><div class="beat-name">Beat 06</div><div class="beat-meta">— BPM</div></div>
+        <span class="beat-tag">Pop</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="player-bar" id="player-bar">
+  <div class="player-info">
+    <div class="player-name" id="player-name">—</div>
+    <div class="player-status">In riproduzione</div>
+  </div>
+  <div class="player-controls">
+    <button class="player-btn play-main" onclick="togglePlay()">
+      <svg id="play-icon" width="14" height="14" viewBox="0 0 14 14" fill="none">
+        <polygon points="2,1 13,7 2,13" fill="currentColor"/>
+      </svg>
+    </button>
+    <button class="player-btn close-player" onclick="closePlayer()">✕</button>
+  </div>
+  <audio id="player-audio"></audio>
+</div>
+
+<footer>
+  <div class="footer-logo">
+    <svg width="26" height="26" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17 4.5C10.1 4.5 4.5 10.1 4.5 17s5.6 12.5 12.5 12.5" stroke="#e8431a" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+      <path d="M17 8.5C12.3 8.5 8.5 12.3 8.5 17s3.8 8.5 8.5 8.5" stroke="#e8431a" stroke-width="2.2" stroke-linecap="round" opacity="0.7"/>
+      <path d="M17 12.5C14.5 12.5 12.5 14.5 12.5 17s2 4.5 4.5 4.5" stroke="#e8431a" stroke-width="2.4" stroke-linecap="round" opacity="0.8"/>
+      <circle cx="17" cy="17" r="2" fill="#e8431a" opacity="0.7"/>
+    </svg>
+    <span class="footer-logo-text">FRASGO STUDIO</span>
+  </div>
+  <div class="footer-copy">© 2026 Frasgo Studio</div>
+</footer>
+
+<script>
+  document.getElementById('beat-count').textContent = document.querySelectorAll('.beat-card').length + ' Beat';
+
+  let currentCard = null;
+  const audio = document.getElementById('player-audio');
+  const playerBar = document.getElementById('player-bar');
+  const playerName = document.getElementById('player-name');
+  const playIcon = document.getElementById('play-icon');
+
+  function playBeat(card, name, url) {
+    if (url.startsWith('BEAT_URL')) {
+      playerName.textContent = name;
+      playerBar.classList.add('active');
+      return;
+    }
+    if (currentCard === card && !audio.paused) { audio.pause(); setPlayIcon(true); return; }
+    audio.src = url;
+    audio.play().catch(() => {});
+    currentCard = card;
+    playerName.textContent = name;
+    playerBar.classList.add('active');
+    setPlayIcon(false);
+  }
+
+  function togglePlay() {
+    if (!audio.src) return;
+    if (audio.paused) { audio.play(); setPlayIcon(false); }
+    else { audio.pause(); setPlayIcon(true); }
+  }
+
+  function closePlayer() {
+    audio.pause(); audio.src = '';
+    currentCard = null;
+    playerBar.classList.remove('active');
+  }
+
+  function setPlayIcon(isPaused) {
+    playIcon.innerHTML = isPaused
+      ? '<polygon points="2,1 13,7 2,13" fill="currentColor"/>'
+      : '<rect x="2" y="1" width="4" height="12" rx="1" fill="currentColor"/><rect x="8" y="1" width="4" height="12" rx="1" fill="currentColor"/>';
+  }
+
+  audio.onended = () => setPlayIcon(true);
+
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '0';
+        e.target.style.transform = 'translateY(18px)';
+        e.target.style.transition = `opacity 0.5s ${i*0.07}s, transform 0.5s ${i*0.07}s`;
+        requestAnimationFrame(() => { e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; });
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.beat-card').forEach(c => obs.observe(c));
+</script>
+</body>
+</html>
